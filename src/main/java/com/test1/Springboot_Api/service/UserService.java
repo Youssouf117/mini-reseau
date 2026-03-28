@@ -24,10 +24,13 @@ public class UserService {
 
 
     public String register(RegisterRequest request){
-
+        // 🔥 vérification
+        if(userRepository.findByEmail(request.getEmail()).isPresent()){
+            throw new RuntimeException("Email déjà utilisé");
+        }
         User user = new User();
 
-        user.setName(request.getUsername());
+        user.setName(request.getName());
         user.setEmail(request.getEmail());
         user.setPassword(passwordEncoder.encode(request.getPassword()));
 
